@@ -65,9 +65,15 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'nombre_invalido'): ?>
+                <div class="mensaje error">
+                    El nombre debe tener entre 3 y 50 caracteres.
+                </div>
+            <?php endif; ?>
+
             <?php if ($estado === 'cantidad_invalida'): ?>
                 <div class="mensaje error">
-                    La cantidad debe ser un número.
+                    La cantidad debe ser un número entero mayor o igual a 0.
                 </div>
             <?php endif; ?>
 
@@ -81,7 +87,8 @@ $estado = $_GET['estado'] ?? '';
                         type="text"
                         id="nombre"
                         name="nombre"
-                        maxlength="100"
+                        minlength="3"
+                        maxlength="50"
                         placeholder="Ejemplo: Café"
                         required
                     >
@@ -96,6 +103,7 @@ $estado = $_GET['estado'] ?? '';
                         type="number"
                         id="cantidad"
                         name="cantidad"
+                        min="0"
                         placeholder="Ejemplo: 10"
                         required
                     >
@@ -113,7 +121,9 @@ $estado = $_GET['estado'] ?? '';
                     <h2>Productos registrados</h2>
 
                     <p class="descripcion">
-                        Total: <?php echo count($productos); ?>
+                        <span class="insignia-total">
+                            Total: <?php echo count($productos); ?>
+                        </span>
                     </p>
                 </div>
             </div>
@@ -183,7 +193,7 @@ $estado = $_GET['estado'] ?? '';
     </main>
 
     <footer>
-        U1. Planeación del proceso de desarrollo de software
+        U1. Planeación del proceso de desarrollo de software · Despliegue automático
     </footer>
 </body>
 </html>
