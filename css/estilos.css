@@ -139,14 +139,40 @@ button:hover {
     color: var(--rojo);
 }
 
-.insignia-total {
+.resumen-estadisticas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.insignia-total,
+.insignia-estadistica {
     display: inline-block;
     padding: 4px 12px;
     border-radius: 999px;
-    background: var(--azul-claro);
-    color: var(--azul-principal);
     font-size: 0.9rem;
     font-weight: 700;
+}
+
+.insignia-total {
+    background: var(--azul-claro);
+    color: var(--azul-principal);
+}
+
+.insignia-disponibles {
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.insignia-agotados {
+    background: var(--rojo-claro);
+    color: var(--rojo);
+}
+
+.insignia-unidades {
+    background: #e6f7f9;
+    color: #0e7480;
 }
 
 .tabla-contenedor {

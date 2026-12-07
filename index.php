@@ -14,6 +14,21 @@ $consulta = $conexion->query(
 
 $productos = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
+$totalDisponibles = 0;
+$totalAgotados = 0;
+$totalUnidades = 0;
+
+foreach ($productos as $item) {
+    $cantidadActual = (int) $item['cantidad'];
+
+    if ($cantidadActual > 0) {
+        $totalDisponibles++;
+        $totalUnidades += $cantidadActual;
+    } else {
+        $totalAgotados++;
+    }
+}
+
 $estado = $_GET['estado'] ?? '';
 ?>
 
@@ -120,9 +135,21 @@ $estado = $_GET['estado'] ?? '';
                 <div>
                     <h2>Productos registrados</h2>
 
-                    <p class="descripcion">
+                    <p class="descripcion resumen-estadisticas">
                         <span class="insignia-total">
                             Total: <?php echo count($productos); ?>
+                        </span>
+
+                        <span class="insignia-estadistica insignia-disponibles">
+                            Disponibles: <?php echo $totalDisponibles; ?>
+                        </span>
+
+                        <span class="insignia-estadistica insignia-agotados">
+                            Sin existencia: <?php echo $totalAgotados; ?>
+                        </span>
+
+                        <span class="insignia-estadistica insignia-unidades">
+                            Unidades en stock: <?php echo $totalUnidades; ?>
                         </span>
                     </p>
                 </div>
