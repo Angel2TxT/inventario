@@ -114,10 +114,12 @@ button {
     font: inherit;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
 }
 
 button:hover {
     background: var(--azul-oscuro);
+    transform: translateY(-1px);
 }
 
 .mensaje {
@@ -135,6 +137,16 @@ button:hover {
 .error {
     background: var(--rojo-claro);
     color: var(--rojo);
+}
+
+.insignia-total {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--azul-claro);
+    color: var(--azul-principal);
+    font-size: 0.9rem;
+    font-weight: 700;
 }
 
 .tabla-contenedor {
