@@ -11,7 +11,8 @@ $casosNombre = [
 
 $casosCantidad = [
     ["Cantidad positiva válida ('10')", "10", true],
-    ["Cantidad en cero límite ('0')", "0", true],
+    ["Cantidad mínima válida ('1')", "1", true],
+    ["Cantidad en cero rechazada ('0')", "0", false],
     ["Cantidad negativa ('-5')", "-5", false],
     ["Texto no numérico ('abc')", "abc", false],
 ];

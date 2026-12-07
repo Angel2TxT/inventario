@@ -14,18 +14,13 @@ $consulta = $conexion->query(
 
 $productos = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
-$totalDisponibles = 0;
-$totalAgotados = 0;
 $totalUnidades = 0;
 
 foreach ($productos as $item) {
     $cantidadActual = (int) $item['cantidad'];
 
     if ($cantidadActual > 0) {
-        $totalDisponibles++;
         $totalUnidades += $cantidadActual;
-    } else {
-        $totalAgotados++;
     }
 }
 
@@ -88,7 +83,7 @@ $estado = $_GET['estado'] ?? '';
 
             <?php if ($estado === 'cantidad_invalida'): ?>
                 <div class="mensaje error">
-                    La cantidad debe ser un número entero mayor o igual a 0.
+                    La cantidad debe ser un número entero positivo (mínimo 1).
                 </div>
             <?php endif; ?>
 
@@ -118,7 +113,7 @@ $estado = $_GET['estado'] ?? '';
                         type="number"
                         id="cantidad"
                         name="cantidad"
-                        min="0"
+                        min="1"
                         placeholder="Ejemplo: 10"
                         required
                     >
@@ -138,14 +133,6 @@ $estado = $_GET['estado'] ?? '';
                     <p class="descripcion resumen-estadisticas">
                         <span class="insignia-total">
                             Total: <?php echo count($productos); ?>
-                        </span>
-
-                        <span class="insignia-estadistica insignia-disponibles">
-                            Disponibles: <?php echo $totalDisponibles; ?>
-                        </span>
-
-                        <span class="insignia-estadistica insignia-agotados">
-                            Sin existencia: <?php echo $totalAgotados; ?>
                         </span>
 
                         <span class="insignia-estadistica insignia-unidades">
