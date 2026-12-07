@@ -160,16 +160,6 @@ button:hover {
     color: var(--azul-principal);
 }
 
-.insignia-disponibles {
-    background: var(--verde-claro);
-    color: var(--verde);
-}
-
-.insignia-agotados {
-    background: var(--rojo-claro);
-    color: var(--rojo);
-}
-
 .insignia-unidades {
     background: #e6f7f9;
     color: #0e7480;
