@@ -69,6 +69,12 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'eliminado'): ?>
+                <div class="mensaje correcto">
+                    Producto eliminado correctamente.
+                </div>
+            <?php endif; ?>
+
             <?php if ($estado === 'incompleto'): ?>
                 <div class="mensaje error">
                     Debe completar todos los campos.
@@ -151,13 +157,14 @@ $estado = $_GET['estado'] ?? '';
                             <th>Cantidad</th>
                             <th>Estado</th>
                             <th>Fecha</th>
+                            <th>Acción</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         <?php if (count($productos) === 0): ?>
                             <tr>
-                                <td colspan="5" class="sin-registros">
+                                <td colspan="6" class="sin-registros">
                                     No hay productos registrados.
                                 </td>
                             </tr>
@@ -197,6 +204,15 @@ $estado = $_GET['estado'] ?? '';
                                     <?php
                                     echo $producto['fecharegistro'];
                                     ?>
+                                </td>
+
+                                <td>
+                                    <form action="eliminar.php" method="POST" class="form-eliminar">
+                                        <input type="hidden" name="id" value="<?php echo (int) $producto['id']; ?>">
+                                        <button type="submit" class="btn-eliminar">
+                                            Eliminar
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
