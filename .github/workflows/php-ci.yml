@@ -54,6 +54,7 @@ jobs:
           php -l index.php
           php -l guardar.php
           php -l eliminar.php
+          php -l logs.php
           php -l src/validaciones.php
           php -l src/logger.php
           php -l test/test_validacion.php
@@ -90,7 +91,7 @@ jobs:
       - name: Preparar archivos para publicar
         run: |
           mkdir -p publicar
-          cp index.php guardar.php eliminar.php publicar/
+          cp index.php guardar.php eliminar.php logs.php publicar/
           cp -r css src publicar/
 
       - name: Subir archivos a InfinityFree

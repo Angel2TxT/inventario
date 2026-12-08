@@ -44,14 +44,18 @@ $estado = $_GET['estado'] ?? '';
 
 <body>
     <header class="encabezado">
-        <div class="contenido-encabezado">
-            <p class="etiqueta">GPDS</p>
+        <div class="contenido-encabezado encabezado-barra">
+            <div>
+                <p class="etiqueta">GPDS</p>
 
-            <h1>INVENTARIO</h1>
+                <h1>INVENTARIO</h1>
 
-            <p>
-                Registro y consulta de productos
-            </p>
+                <p>
+                    Registro y consulta de productos
+                </p>
+            </div>
+
+            <a href="logs.php" class="enlace-encabezado">Ver registro (Log)</a>
         </div>
     </header>
 
