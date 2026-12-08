@@ -55,6 +55,7 @@ jobs:
           php -l guardar.php
           php -l eliminar.php
           php -l src/validaciones.php
+          php -l src/logger.php
           php -l test/test_validacion.php
           php -l config/conexion_pruebas.php
           php -l test/test_integracion.php

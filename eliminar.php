@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/config/conexion.php';
+require_once __DIR__ . '/src/logger.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');
@@ -16,17 +17,26 @@ $idValido = filter_var(
 );
 
 if ($idValido === false) {
+    registrarLog('ERROR', "Intento de eliminación con ID inválido: $id");
     header('Location: index.php');
     exit;
 }
 
-$sentencia = $conexion->prepare(
-    'DELETE FROM productos WHERE id = :id'
-);
+try {
+    $sentencia = $conexion->prepare(
+        'DELETE FROM productos WHERE id = :id'
+    );
 
-$sentencia->execute([
-    'id' => (int) $idValido
-]);
+    $sentencia->execute([
+        'id' => (int) $idValido
+    ]);
+
+    registrarLog('INFO', "Producto eliminado correctamente (ID: $idValido)");
+} catch (PDOException $error) {
+    registrarLog('ERROR', 'No fue posible eliminar el producto: ' . $error->getMessage());
+    header('Location: index.php?estado=error_bd');
+    exit;
+}
 
 header('Location: index.php?estado=eliminado');
 exit;
