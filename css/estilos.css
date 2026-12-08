@@ -244,3 +244,30 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+.encabezado-barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.enlace-encabezado {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.enlace-encabezado:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.contenedor-unico {
+    grid-template-columns: 1fr;
+}
