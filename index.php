@@ -93,6 +93,12 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'error_bd'): ?>
+                <div class="mensaje error">
+                    No fue posible completar la operación en la base de datos.
+                </div>
+            <?php endif; ?>
+
             <form action="guardar.php" method="POST">
                 <div class="campo">
                     <label for="nombre">
